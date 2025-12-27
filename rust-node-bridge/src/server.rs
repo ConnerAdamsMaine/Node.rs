@@ -20,13 +20,13 @@ struct RpcRequest {
     args: Vec<Value>,
 }
 
-#[derivce(Serialize, Deserialize)]
+#[derive(Serialize, Deserialize)]
 struct RpcResponse {
     result: Option<Value>,
     error: Option<String>,
 }
 
-pub async fn start_ipc_server(path: &str) -> tokio:;io::Result<()> {
+pub async fn start_ipc_server(path: &str) -> tokio::io::Result<()> {
     let listener = UnixListener::bind(path)?;
 
     loop {
@@ -45,6 +45,6 @@ pub async fn start_ipc_server(path: &str) -> tokio:;io::Result<()> {
                 }
                 Err(_) => {}
             }
-        })
+        });
     }
 }

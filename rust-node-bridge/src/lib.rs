@@ -1,7 +1,7 @@
 pub mod server;
-pub mod macros;
 
-pub use macros::rust_node_fn;
+// Re-export the macro from the proc-macro crate
+pub use noders_macros::rust_node_fn;
 pub use server::register_fn;
 
 pub fn bind_mode(socket_path: &str) {
